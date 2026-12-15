@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フォーム登録</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-200 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white rounded-lg p-8 w-full max-w-md shadow">
+        <h1 class="font-bold text-2xl mb-4">フォーム登録</h1>
+
+        <form id="signupForm" novalidate>
+            <div>
+                <label for="lastName">苗字（カタカナ）</label>
+                <input 
+                    type="text" 
+                    id="lastName" 
+                    placeholder="ケイオウ" 
+                    required
+                    class="block w-full border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 p-2 my-2"
+                >
+            </div>
+
+            <div>
+                <label for="firstName">名前（カタカナ）</label>
+                <input 
+                    type="text" 
+                    id="firstName" 
+                    placeholder="タロウ" 
+                    required
+                    class="block w-full border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 p-2 my-2"
+                >
+            </div>
+
+            <div>
+                <label for="email">メールアドレス</label>
+                <input type="email"
+                    id="email" 
+                    placeholder="example@mail.com" 
+                    required
+                    class="block w-full border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 p-2 my-2"
+                >
+            </div>
+
+            <div>
+                <label for="password">パスワード（８文字以上）</label>
+                <input type="password" 
+                    id="password" 
+                    minLength="8" 
+                    required
+                    class="block w-full border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 p-2 my-2"
+                >
+            </div>
+
+            <div class="flex gap-2 items-center">
+                <input type="checkbox" id="agree" class="text-sm text-gray-700">
+                <label for="agree">利用規約に同意する</label>
+            </div>
+
+            <button 
+                type="submit" 
+                class="bg-blue-700 text-white text-center font-bold rounded w-full p-2 my-4 hover:bg-blue-800"
+            >
+                登録する
+            </button>
+
+            <p id="message" class="text-sm font-medium"></p>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("signupForm");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const lastName = document.getElementById("lastName").value.trim();
+            const firstName = document.getElementById("firstName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const agree = document.getElementById("agree").checked;
+
+            if (lastName === ""){
+                message.textContent = "苗字を入力してください";
+                message.className = "text-sm text-red-600";
+                return;
+            }
+
+            if (firstName === ""){
+                message.textContent = "名前を入力してください";
+                message.className = "text-sm text-red-600";
+                return;
+            }
+
+            if (email === ""){
+                message.textContent = "メールアドレスを入力してください";
+                message.className = "text-sm text-red-600";
+                return;
+            }
+
+            if (password.length < 8){
+                message.textContent = "パスワードは８文字以上で入力してください";
+                message.className = "text-sm text-red-600";
+                return;
+            }
+
+            if (!agree){
+                message.textContent = "利用規約に同意してください";
+                message.className = "text-sm text-red-600";
+                return;
+            }
+
+            message.textContent = " "+ lastName +" "+ firstName +" さんの登録が完了しました";
+            message.className = "text-sm text-green-600";
+        });
+
+
+    </script>
+
+
+</body>
+</html>
